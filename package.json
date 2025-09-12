@@ -1,0 +1,29 @@
+{
+  "name": "unified-api-monorepo",
+  "version": "1.0.0",
+  "description": "Unified API monorepo with FastAPI backend and React frontend",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd apps/backend && python -m uvicorn main:app --reload --host 0.0.0.0 --port 8001",
+    "dev:frontend": "cd apps/frontend && npm run dev",
+    "build": "npm run build:frontend",
+    "build:frontend": "cd apps/frontend && npm run build",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd apps/backend && pytest",
+    "test:frontend": "cd apps/frontend && npm run test",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "cd apps/backend && black . && isort . && flake8 .",
+    "lint:frontend": "cd apps/frontend && npm run lint",
+    "migrate": "cd apps/backend && alembic upgrade head",
+    "seed": "cd apps/backend && python scripts/seed_data.py"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
